@@ -86,9 +86,17 @@ buttons.save = {
     const json = o.json || LosslessJSON.parse(o.text);
     const content = LosslessJSON.stringify(json, null, '  ');
 
-    const filename =
-      (document.title || location.pathname.split('/').pop() || 'content') +
-      '.json';
+    let filename = document.title || location.pathname.split('/').pop() || 'content';
+    // e.g.: "my%20file.json"
+    if (!document.title) {
+      try {
+        filename = decodeURIComponent(filename);
+      }
+      catch (e) {}
+    }
+    if (/\.json$/i.test(filename) === false) {
+      filename += '.json';
+    }
 
     const blob = new Blob([content], {
       type: 'application/json;charset=utf-8'
