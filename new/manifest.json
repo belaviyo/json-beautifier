@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "version": "0.6.7",
+  "version": "0.6.8",
   "name": "JSON Beautifier and Editor",
   "description": "__MSG_description__",
   "default_locale": "en",
@@ -55,7 +55,10 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "{9616baea-74a5-422d-bbcb-394fcd751bb8}",
-      "strict_min_version": "128.0"
+      "strict_min_version": "148.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   }
 }
