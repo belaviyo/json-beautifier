@@ -94,7 +94,9 @@ buttons.save = {
       }
       catch (e) {}
     }
-    if (/\.json$/i.test(filename) === false) {
+    // decoded URL can contain path separators
+    filename = filename.replace(/[\\/]/g, '_');
+    if (!/\.json$/i.test(filename)) {
       filename += '.json';
     }
 
